@@ -137,7 +137,7 @@
       var Ctx = window.AudioContext || window.webkitAudioContext;
       if (!Ctx) return null;
       var ctx = new Ctx({ latencyHint: 'interactive' });
-      var buf = {}, loopSrc = null;
+      var buf = {};
       function load(name) {
         fetch('assets/assets/sounds/' + name + '.wav')
           .then(function (r) { return r.arrayBuffer(); })
@@ -146,7 +146,6 @@
           .catch(function () {});
       }
       [50, 52, 54, 55, 57, 58, 60, 62, 63, 65, 67].forEach(function (n) { load('note_' + n); });
-      load('loop');
       function unlock() { ambient(); if (ctx.state !== 'running') ctx.resume(); }
       document.addEventListener('visibilitychange', ambient);
       ['pointerdown', 'touchstart', 'touchend', 'click'].forEach(function (e) {
@@ -183,16 +182,6 @@
           x.g.gain.setValueAtTime(x.g.gain.value, t);
           x.g.gain.linearRampToValueAtTime(0, t + 0.03);
           try { x.s.stop(t + 0.04); } catch (e) {}
-        },
-        loop: function (on) {
-          if (on) {
-            if (loopSrc) return;
-            loopSrc = play('loop');
-            if (loopSrc) loopSrc.loop = true;
-          } else if (loopSrc) {
-            try { loopSrc.stop(); } catch (e) {}
-            loopSrc = null;
-          }
         }
       };
     })();
@@ -233,6 +222,6 @@
     For more details:
     * https://docs.flutter.dev/platform-integration/web/initialization
   -->
-  <script src="flutter_bootstrap.js?v=20261127225218" async></script>
+  <script src="flutter_bootstrap.js?v=20261202132453" async></script>
 </body>
 </html>
